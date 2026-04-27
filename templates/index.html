@@ -1,0 +1,31 @@
+{% extends "bases/base.html" %}
+
+	<body class="homepage is-preload">
+		{% block content %}
+		<div id="page-wrapper">
+
+			<!-- Header -->
+				{% include 'bases/header.html' %}
+			<p>Текущий пользователь: {{ user.username }}</p>
+			<a href="{% url 'admin:index' %}">Админка</a>
+
+		 	<!-- Features 1 -->
+			<div class="container" id="main">
+
+
+
+			</div>
+			<!-- Promo -->
+				{% include 'bases/promo.html' %}
+
+			<!-- Features 2 -->
+				{% include 'bases/feature_2.html' %}
+
+			<!-- Footer -->
+				{% include 'bases/footer.html' %}
+
+		</div>
+		{% endblock %}
+
+
+	</body>

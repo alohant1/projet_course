@@ -1,0 +1,29 @@
+{% extends "bases/base.html" %}
+{% load static %}
+
+	<body class="no-sidebar is-preload">
+		{% block content %}
+		<div id="page-wrapper">
+
+			{% include 'bases/header.html' %}
+
+			<!-- Main -->
+				<div class="wrapper">
+					<div class="container" id="main">
+						<div class="row gtr-150">
+						<!-- Content -->
+							{% include 'bases/content.html' %}
+							<br>
+						</div>
+						{% include 'bases/row_features.html' %}
+					</div>
+				</div>
+
+			<!-- Footer -->
+			{% include 'bases/footer.html' %}
+
+		</div>
+
+
+	{% endblock %}
+	</body>
