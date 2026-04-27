@@ -1,0 +1,30 @@
+{% extends "bases/base.html" %}
+
+{% block content %}
+
+
+    <h2>{{ tasks.name }}</h2>
+    <p>{{ tasks.description }}</p>
+    <p>Выдано: &nbsp;  {{ tasks.given_to }}</p>
+
+      {% if tasks.is_complete %}
+            <p>Статус:&nbsp;   Выполнено</p>
+      {% else %}
+            <p>Статус:  &nbsp; Не выполнено</p>
+      {% endif %}
+    <p>Опубликовано: &nbsp;  {{ tasks.published }}</p>
+    <p>Дедлайн: &nbsp;  {{ tasks.deadline }}</p>
+
+    <p>
+        <a method="post" href="{% url 'tph:get_task' tasks.pk %}">
+            <button type="button">Получить</button>
+        </a>
+        <a href="{% url 'tph:update' tasks.pk %}">
+            <button type="button">Изменить</button>
+        </a>
+        <a href="{% url 'tph:delete' tasks.pk %}">
+            <button type="button">Удалить</button>
+        </a>
+    </p>
+
+{% endblock %}

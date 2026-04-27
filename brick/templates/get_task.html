@@ -1,0 +1,28 @@
+{% extends "bases/base.html" %}
+
+{% load static %}
+
+{% block content %}
+    <a href="#" class="image featured"><img src="{% static 'images/pic02.jpg' %}" alt="" /></a>
+    {% for tp in tphs %}
+        {% if tp.is_complete %}
+            <p>Задача "{{ tp.name }}" уже выполнена</p>
+        {% else %}
+        <div>
+        Задача {{ forloop.counter }} из {{ forloop.revcounter0|add:forloop.counter }}
+          <h2>
+              <a href="{% url 'tph:detail' tp.pk %}">
+                {{ tp.name }}
+              </a>
+          </h2>
+
+          <p>{{ tp.description }}</p>
+          <p>Сейчас выполняет {{ tp.given_to }}</p>
+
+        {% endif %}
+            <hr> <hr>
+        </div>
+    {% empty %}
+        <p>Никаких задач нет! Все сделаны</p>
+    {% endfor %}
+{% endblock %}

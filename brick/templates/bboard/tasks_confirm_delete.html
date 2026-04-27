@@ -1,0 +1,27 @@
+{% extends "bases/base.html" %}
+
+Удаление Задачи
+
+{% block content %}
+    <h2>Удаление Задачи</h2>
+
+    <p>Задача: {{ tasks.name }}</p>
+
+    <p>{{ tasks.description }}</p>
+    <p>Выдано {{ tasks.given_to }}</p>
+
+      {% if tasks.is_complete %}
+            <p>Статус: Выполнено</p>
+      {% else %}
+            <p>Статус: Не выполнено</p>
+      {% endif %}
+    <p>Опубликовано {{ tasks.published }}</p>
+    <p>Дедлайн {{ tasks.deadline }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Подтвердить удаление</button>
+    </form>
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "bases/base.html" %}
+
+Обновление Задач
+
+{% block content %}
+<h2>Изменение Задач</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+
+    </form>
+{% endblock %}
