@@ -1,0 +1,32 @@
+{% extends "bases/base.html" %}
+
+{% load static %}
+
+        {% block content %}
+                <div class="wrapper">
+					<section class="container">
+						<header class="major">
+							<h2>Категория: {{ current_cat }}</h2>
+						</header>
+						<div class="row features">
+                            {% for good in goods %}
+							<section class="col-4 col-12-narrower feature">
+								<div class="image-wrapper">
+									<a href="#" class="image featured"><img src="{% static 'images/pic04.jpg' %}" alt="" /></a>
+								</div>
+                                <div>
+                                    <a href="#">
+                                        {{ good.name }}
+                                    </a>
+                                    <p> Цена: {{ good.price }} </p>
+                                    <p> Количество: {{ good.amount }} </p>
+                                </div>
+							</section>
+                            {% endfor %}
+						</div>
+						<ul class="actions major">
+							<li><a href="{% url 'brick:index' %}" class="button">ASCEND</a></li>
+						</ul>
+					</section>
+				</div>
+        {% endblock content %}
