@@ -1,0 +1,29 @@
+{% extends "bases/base.html" %}
+
+{% block content %}
+<div class="container">
+    <br>
+    <p>Информация о товаре:</p>
+    <h2>{{ goods.name }}</h2>
+    <hr>
+
+
+    <p>Из категории:{{ goods.cat}}</p>
+    <p>Описание: {{ goods.content }}</p>
+    <p>Цена: {{ goods.price }}</p>
+    <p>В наличии: {{ goods.amount }}</p>
+    <p>Создан: {{ goods.created }}</p>
+
+    {% if user.is_authenticated %}
+    <div>
+        <a href="{% url 'brick:update_good' goods.pk %}">
+            <button type="button" class="button">Изменить</button>
+        </a>
+        <a href="{% url 'brick:delete_good' goods.pk %}">
+            <button type="button" class="button">Удалить</button>
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

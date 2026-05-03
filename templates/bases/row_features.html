@@ -1,42 +1,24 @@
 {% load static %}
+	<h2><strong>Бестселлеры</strong></h2>
+<br>
+
 						<div class="row features">
+							{% for bestseller in bestsellers %}
 							<section class="col-4 col-12-narrower feature">
-								<div class="image-wrapper first">
-									<a href="#" class="image featured"><img src="{% static 'images/pic03.jpg' %}" alt="" /></a>
-								</div>
-								<header>
-									<h3>Dolor sit consequat magna</h3>
-								</header>
-								<p>Lorem ipsum dolor sit amet consectetur et sed adipiscing elit. Curabitur
-								vel sem sit dolor neque semper magna lorem ipsum.</p>
-								<ul class="actions">
-									<li><a href="#" class="button">Elevate my awareness</a></li>
-								</ul>
-							</section>
-							<section class="col-4 col-12-narrower feature">
+								{% if bestseller.image %}
 								<div class="image-wrapper">
-									<a href="#" class="image featured"><img src="{% static 'images/pic04.jpg' %}" alt="" /></a>
+									<img class="max-size" src="{{ bestseller.image.url }}">
 								</div>
+								{% endif %}
 								<header>
-									<h3>Dolor sit consequat magna</h3>
+									<h3>{{ bestseller.name }}</h3>
 								</header>
-								<p>Lorem ipsum dolor sit amet consectetur et sed adipiscing elit. Curabitur
-								vel sem sit dolor neque semper magna lorem ipsum.</p>
+								<p>{{ bestseller.content }}</p>
+								<p>Цена: {{ bestseller.price }}</p>
 								<ul class="actions">
 									<li><a href="#" class="button">Elevate my awareness</a></li>
 								</ul>
 							</section>
-							<section class="col-4 col-12-narrower feature">
-								<div class="image-wrapper">
-									<a href="#" class="image featured"><img src="{% static 'images/pic05.jpg' %}" alt="" /></a>
-								</div>
-								<header>
-									<h3>Dolor sit consequat magna</h3>
-								</header>
-								<p>Lorem ipsum dolor sit amet consectetur et sed adipiscing elit. Curabitur
-								vel sem sit dolor neque semper magna lorem ipsum.</p>
-								<ul class="actions">
-									<li><a href="#" class="button">Elevate my awareness</a></li>
-								</ul>
-							</section>
+							{% endfor %}
+
 						</div>

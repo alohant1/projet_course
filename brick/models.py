@@ -20,6 +20,7 @@ class Goods(models.Model):
     created = models.DateTimeField(verbose_name='Дата создания', auto_now_add=True)
     image = models.ImageField(null=True, blank=True, verbose_name='Изображения',
                               upload_to='', default=None)
+    is_bestseller = models.BooleanField(verbose_name='Бестселлер', default=False)
 
     def clean(self):
         errors = {}

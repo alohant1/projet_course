@@ -1,0 +1,13 @@
+{% extends "bases/base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+    <img src="{% static 'images/brick_real.jpg' %}">
+    <h2>Уважаемый {{ name }}</h2>
+    <p>Вам пришёл имейл по причине <strong>{{ reason }}</strong></p>
+    <p>В имейле говорится о:</p>
+    <p>{{ content }}</p>
+
+{% endblock content %}

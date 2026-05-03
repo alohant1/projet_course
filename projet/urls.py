@@ -25,6 +25,7 @@ urlpatterns = [
     path('', include('brick.urls', namespace='brick')),
 
     path('admin/', admin.site.urls),
+    path('__debug__/', include('debug_toolbar.urls')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

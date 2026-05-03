@@ -1,0 +1,17 @@
+{% extends "bases/base.html" %}
+
+{% block title %}Удаление{% endblock title %}
+
+{% block content %}
+    <h2>Удаление товара: {{ goods.name }}</h2>
+
+    <p>{{ goods.content }}</p>
+    <p>{{ goods.amount }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">Подтвердить удаление</button>
+    </form>
+
+{% endblock %}

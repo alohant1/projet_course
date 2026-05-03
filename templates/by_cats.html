@@ -2,24 +2,44 @@
 
 {% load static %}
 
+
         {% block content %}
+					<div id="header-wrapper">
+						{% include 'bases/nav.html' %}
+					</div>
                 <div class="wrapper">
 					<section class="container">
 						<header class="major">
-							<h2>Категория: {{ current_cat }}</h2>
+							<h2>Категория: <strong>{{ current_cat }}</strong></h2>
 						</header>
 						<div class="row features">
                             {% for good in goods %}
 							<section class="col-4 col-12-narrower feature">
+
+
+								{% if good.image %}
 								<div class="image-wrapper">
-									<a href="#" class="image featured"><img src="{% static 'images/pic04.jpg' %}" alt="" /></a>
+									<img class="max-size" src="{{ good.image.url }}">
 								</div>
+								{% else %}
+								<div class="image-wrapper">
+
+								</div>
+								{% endif %}
+
+
                                 <div>
-                                    <a href="#">
-                                        {{ good.name }}
-                                    </a>
-                                    <p> Цена: {{ good.price }} </p>
-                                    <p> Количество: {{ good.amount }} </p>
+									<div class>
+										<a href="{% url 'brick:detail' good.pk %}">
+											{{ good.name }}
+										</a>
+
+										<div>
+											<br>
+											Цена: {{ good.price }} <br>
+											Количество: {{ good.amount }}
+										</div>
+									</div>
                                 </div>
 							</section>
                             {% endfor %}

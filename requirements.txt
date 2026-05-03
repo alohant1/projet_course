@@ -4,5 +4,6 @@ django-cleanup==9.0.0
 django-debug-toolbar==6.3.0
 django-unfold==0.91.0
 pillow==12.2.0
+python-dotenv==1.2.2
 sqlparse==0.5.5
 tzdata==2026.2

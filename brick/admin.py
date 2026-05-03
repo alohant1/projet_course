@@ -10,9 +10,9 @@ from brick.models import Goods, Category
 
 @admin.register(Goods)
 class GoodsAdmin(ModelAdmin):
-    list_display = ('name', 'cat', 'get_content', 'price', 'amount', 'created', 'get_image')
+    list_display = ('name', 'cat', 'get_content', 'price', 'amount', 'created', 'get_image', 'is_bestseller')
 
-    list_editable = ('price', 'amount')
+    list_editable = ('price', 'amount', 'is_bestseller')
 
     search_fields = ('name', 'cat')
     search_help_text = 'Искать по названию или категории товара'

@@ -3068,3 +3068,29 @@ input, select, textarea {
 			}
 
 	}
+
+
+.full-img {
+    width: 100%;
+    height: 2000%;
+}
+
+.special-div {
+  display: flex;
+  position: relative;
+  padding-bottom: 20px;
+  height: 200px;
+}
+
+.desc {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  margin-left: 20%;
+}
+
+.max-size = {
+    max-height: 200px;
+    max-width: 255px;
+}
