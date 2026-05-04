@@ -45,6 +45,7 @@ class GoodsView(DetailView):
     model = Goods
 
 
+
 class GoodsUpdate(UpdateView):
     model = Goods
     template_name = 'update_good.html'

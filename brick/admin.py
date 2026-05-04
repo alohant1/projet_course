@@ -17,11 +17,6 @@ class GoodsAdmin(ModelAdmin):
     search_fields = ('name', 'cat')
     search_help_text = 'Искать по названию или категории товара'
 
-    formfield_overrides = {
-        models.TextField: {
-            'widget': WysiwygWidget
-        }
-    }
 
     def get_content(self, obj):
         return mark_safe(obj.content)

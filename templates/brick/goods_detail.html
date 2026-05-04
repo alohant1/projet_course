@@ -1,6 +1,11 @@
 {% extends "bases/base.html" %}
 
 {% block content %}
+					<div id="header-wrapper">
+						{% include 'bases/nav.html' %}
+					</div>
+
+
 <div class="container">
     <br>
     <p>Информация о товаре:</p>
@@ -26,4 +31,4 @@
     {% endif %}
 </div>
 
-{% endblock %}
+{% endblock content %}

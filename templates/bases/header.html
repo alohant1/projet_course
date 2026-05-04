@@ -11,9 +11,9 @@
 				<h2>Brick</h2>
 			</header>
 			<p>Ваш самый надежный источник стройматериалов</p>
-			<ul class="actions">
-				<li><a href="{% url 'brick:index' %}" class="button">Нажать</a></li>
-			</ul>
+				<div class="image-wrapper">
+					<a href="{% url 'brick:detail' pk=10 %}" class="max-size"><img class="max-size" src="{% static 'images/brick_real.jpg' %}" /></a>
+				</div>
 		</section>
 
 </div>

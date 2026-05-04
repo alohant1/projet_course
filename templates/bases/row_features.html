@@ -16,7 +16,7 @@
 								<p>{{ bestseller.content }}</p>
 								<p>Цена: {{ bestseller.price }}</p>
 								<ul class="actions">
-									<li><a href="#" class="button">Elevate my awareness</a></li>
+									<li><a href="{% url 'brick:detail' bestseller.pk %}" class="button">Перейти к деталям</a></li>
 								</ul>
 							</section>
 							{% endfor %}
